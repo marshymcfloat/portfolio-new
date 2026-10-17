@@ -1,69 +1,117 @@
+﻿import { HeroIllustration, MobileHeroIllustration } from "./hero-illustration";
 import Image from "next/image";
+import { Icon } from "./ui";
+import { PortfolioMotion } from "./portfolio-motion";
+import { ContactForm, Navigation, ProjectShowcase } from "./portfolio-interactions";
+import { Services, ExperienceAndToolkit } from "./portfolio-sections";
+
+const email = "mailto:canoydaniel06@gmail.com";
+const github = "https://github.com/marshymcfloat";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <PortfolioMotion>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <aside className="sidebar portrait-sidebar" aria-label="About Daniel Canoy">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          className="sidebar-portrait"
+          src="/images/daniel-studio-higgsfield-v4.jpg"
+          alt="Studio portrait of Daniel Canoy wearing glasses, standing against a plum backdrop."
+          fill
+          sizes="(max-width: 1100px) calc(100vw - 32px), (min-width: 1921px) 486px, 27vw"
+          preload
+          quality={85}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="sidebar-portrait-shade" aria-hidden="true" />
+        <div className="profile-header">
+          <a className="wordmark" href="#home" aria-label="Daniel Canoy home">DC<span>.</span></a>
+          <p className="profile-location">
+            Puerto Princesa
+            <span>Philippines</span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="profile-overlay">
+          <div className="profile">
+            <div className="profile-heading">
+              <div className="profile-identity">
+                <p className="profile-role">Full Stack Developer</p>
+                <h2><span>Daniel</span>{" "}<span>Canoy<span className="profile-name-dot">.</span></span></h2>
+              </div>
+              <a className="profile-resume" data-profile-control="resume" href="/Daniel_Canoy_Resume.pdf" download aria-label="Download Daniel Canoy’s résumé">
+                <span className="profile-control-highlight" aria-hidden="true" />
+                <span className="profile-control-content"><Icon name="download" /><span>Résumé</span></span>
+              </a>
+            </div>
+            <div className="profile-actions">
+              <a className="button profile-cta" data-profile-control="cta" href="#contact">
+                <span className="profile-control-highlight" aria-hidden="true" />
+                <span className="profile-control-content">Work with me <span className="profile-cta-arrow"><Icon name="arrow" /></span></span>
+              </a>
+              <div className="sidebar-social">
+                <div className="social-links">
+                  <a href={github} data-profile-control="social" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><span className="profile-control-highlight" aria-hidden="true" /><span className="profile-control-content"><Icon name="github" /></span></a>
+                  <a href={email} data-profile-control="social" aria-label="Email Daniel" title="Email Daniel"><span className="profile-control-highlight" aria-hidden="true" /><span className="profile-control-content"><Icon name="mail" /></span></a>
+                  <a href="tel:+639385540016" data-profile-control="social" aria-label="Call Daniel" title="Call Daniel"><span className="profile-control-highlight" aria-hidden="true" /><span className="profile-control-content"><Icon name="phone" /></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </aside>
+      <main id="main" className="main-content">
+        <section className="panel hero" aria-labelledby="hero-heading">
+          <div className="hero-backdrop" aria-hidden="true"><HeroIllustration /></div>
+          <div className="hero-art" aria-hidden="true"><MobileHeroIllustration /></div>
+          <div className="hero-copy">
+            <h1 id="hero-heading">Code That Solves Real <span>Problems.</span></h1>
+            <p>Websites and applications for businesses and growing teams.</p>
+            <div className="hero-footer">
+              <div className="hero-skills" aria-label="Core technologies">
+                <span className="skill-tag-slot"><span className="skill-tag tag-role">Next.js</span></span>
+                <span className="skill-tag-slot"><span className="skill-tag tag-developer">React</span></span>
+                <span className="skill-tag-slot"><span className="skill-tag tag-next">TypeScript</span></span>
+                <span className="skill-tag-slot"><span className="skill-tag tag-stack">PostgreSQL</span></span>
+              </div>
+              <div className="hero-links">
+                <a className="hero-cta" href="#works"><span className="hero-cta-label">View projects<span className="hero-cta-underline" aria-hidden="true" /></span><Icon name="arrow" /></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <Services />
+        <section id="works" className="panel works-panel portfolio-works" aria-label="Selected work">
+          <p className="section-label"><span />Selected work</p>
+          <ProjectShowcase />
+        </section>
+        <ExperienceAndToolkit />
+        <section id="contact" className="panel contact-panel portfolio-contact" aria-labelledby="contact-heading">
+          <p className="section-label"><span />Work together</p>
+          <div className="portfolio-contact-intro">
+            <div className="contact-headline">
+              <h2 id="contact-heading">Let’s build<br /><span>what’s next.</span></h2>
+              <p>A website, a product, or the next developer on your team.</p>
+            </div>
+            <div className="contact-invitation">
+              <a className="contact-email-action" href={email}>
+                <span className="contact-email-copy">
+                  <span className="contact-email-label">Start a conversation</span>
+                  <span className="contact-email">canoydaniel06<wbr />@gmail.com</span>
+                </span>
+                <span className="contact-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+              </a>
+            </div>
+          </div>
+          <ContactForm />
+        </section>
+        <footer className="portfolio-footer">
+          <div className="footer-bottom">
+            <p>© 2026 Daniel Canoy</p>
+            <a href="#home">Back to top <Icon name="arrow" /></a>
+          </div>
+        </footer>
       </main>
-    </div>
+      <Navigation />
+    </PortfolioMotion>
   );
 }
+
