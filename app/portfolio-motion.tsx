@@ -71,9 +71,28 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
 
           const reveals: { element: HTMLElement; tween: gsap.core.Tween }[] =
             [];
+          const revealTargets: { element: HTMLElement; distance: number; stagger: number }[] = [];
           const reveal = (element: HTMLElement, distance = 26, stagger = 0) => {
-            // Restored scroll positions and deep links must never leave earlier content hidden.
-            if (element.getBoundingClientRect().bottom <= 0) return;
+            revealTargets.push({ element, distance, stagger });
+          };
+
+          select(".section-label").forEach((element: HTMLElement) =>
+            reveal(element, 10),
+          );
+          select(
+            ".portfolio-services > .panel, .project-showcase, .project-mobile, .experience-panel, .toolkit-panel, .portfolio-contact-details, .footer-bottom",
+          ).forEach((element: HTMLElement) => reveal(element));
+          select(".contact-headline, .contact-invitation").forEach((element: HTMLElement, index: number) =>
+            reveal(element, 18, index * 0.08),
+          );
+
+          // Complete layout reads before GSAP writes starting transforms.
+          const visibleTargets = revealTargets.filter(({ element }) =>
+            element.getClientRects().length > 0 && element.getBoundingClientRect().bottom > 0,
+          );
+          const mobileArt = root.current?.querySelector<HTMLElement>(".hero-art");
+          const revealMobileArt = mobileArt && mobileArt.getClientRects().length > 0 && mobileArt.getBoundingClientRect().bottom > 0;
+          visibleTargets.forEach(({ element, distance, stagger }) => {
             const tween = gsap.fromTo(
               element,
               { opacity: 0, y: distance },
@@ -92,20 +111,9 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
               },
             );
             reveals.push({ element, tween });
-          };
+          });
 
-          select(".section-label").forEach((element: HTMLElement) =>
-            reveal(element, 10),
-          );
-          select(
-            ".portfolio-services > .panel, .project-showcase, .project-mobile, .experience-panel, .toolkit-panel, .portfolio-contact-details, .footer-bottom",
-          ).forEach((element: HTMLElement) => reveal(element));
-          select(".contact-headline, .contact-invitation").forEach((element: HTMLElement, index: number) =>
-            reveal(element, 18, index * 0.08),
-          );
-
-          const mobileArt = root.current?.querySelector<HTMLElement>(".hero-art");
-          if (mobileArt && mobileArt.getBoundingClientRect().bottom > 0) {
+          if (revealMobileArt) {
             const tween = gsap.fromTo(mobileArt, {
               y: 12, rotation: -6, scale: 0.96, opacity: 0,
             }, {
@@ -299,9 +307,11 @@ export function PortfolioMotion({ children }: { children: ReactNode }) {
         `(min-width: 761px) and (pointer: fine) and ${motionQuery}`,
         () => {
           // Small scroll-linked movement on decorative elements only.
-          gsap.to(".hero-illustration", {
+          // Animate the HTML wrapper so the filtered SVG can stay rasterized.
+          gsap.to(".hero-backdrop", {
             y: -16,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: ".hero",
               start: "top top",

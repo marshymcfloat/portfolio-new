@@ -6,8 +6,9 @@ export function bindProjectHover(root: HTMLElement, selector = "[data-project-ho
   let frozen = false;
   let controls: { freeze: () => void; resume: () => void }[] = [];
   const media = gsap.matchMedia();
+  const layoutQuery = root.closest(".project-mobile") ? " and (max-width: 760px)" : root.closest(".project-showcase--desktop") ? " and (min-width: 761px)" : "";
 
-  media.add(`(hover: hover) and (pointer: fine) and ${motionQuery}`, () => {
+  media.add(`(hover: hover) and (pointer: fine) and ${motionQuery}${layoutQuery}`, () => {
     const cleanups: (() => void)[] = [];
     const releases: ((event?: PointerEvent) => void)[] = [];
     const resets: (() => void)[] = [];

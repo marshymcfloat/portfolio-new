@@ -130,25 +130,24 @@ export function ContactForm() {
 
       const toggle = context.add("toggleForm", (event: MouseEvent) => {
         event.preventDefault();
-        const height = details.open ? body.getBoundingClientRect().height : 0;
-        const opacity = details.open ? gsap.getProperty(body, "opacity") : 0;
-        const wasExpanded = transition?.isActive() ? expanded : details.open;
+        const interrupted = transition?.isActive();
+        const wasExpanded = interrupted ? expanded : details.open;
         transition?.kill();
         expanded = !wasExpanded;
         details.open = true;
         if (!expanded && body.contains(document.activeElement)) summary.focus();
         body.inert = !expanded;
-        gsap.set(body, { height, opacity, overflow: "hidden" });
+        // Change layout once; animate only the revealed content.
+        if (expanded && !interrupted) gsap.set(body, { opacity: 0, y: 6 });
         transition = gsap.to(body, {
-          height: expanded ? body.scrollHeight : 0,
           opacity: expanded ? 1 : 0,
-          duration: 0.35,
-          ease: "power2.inOut",
+          y: expanded ? 0 : 6,
+          duration: 0.22,
+          ease: "power2.out",
           onComplete: () => {
             details.open = expanded;
             body.inert = false;
-            ["height", "opacity", "overflow"].forEach((property) => body.style.removeProperty(property));
-            ScrollTrigger.refresh();
+            gsap.set(body, { clearProps: "transform,opacity" });
           },
         });
         gsap.to(indicator, { rotation: expanded ? 45 : 0, duration: 0.25, overwrite: "auto" });
@@ -166,7 +165,6 @@ export function ContactForm() {
 
   useEffect(() => {
     if (draft) draftLink.current?.focus();
-    ScrollTrigger.refresh();
   }, [draft]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -178,7 +176,7 @@ export function ContactForm() {
   }
 
   return (
-    <details ref={detailsRef} className="portfolio-contact-details" onToggle={() => ScrollTrigger.refresh()}>
+    <details ref={detailsRef} className="portfolio-contact-details">
       <summary>
         <span className="contact-compose-label"><Icon name="message" />Write a message</span>
         <span className="contact-compose-toggle" aria-hidden="true"><span>+</span></span>
@@ -230,18 +228,28 @@ const links: { id: string; label: string; icon: IconName }[] = [
 
 export function Navigation() {
   const [active, setActive] = useState("home");
-  useEffect(() => {
-    function onScroll() {
+  useGSAP(() => {
+    let thresholds: { id: string; top: number }[] = [];
+    let previous = "";
+    const update = () => {
       let current = "home";
-      for (const { id } of links) {
-        const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top < window.innerHeight * 0.45) current = id;
+      for (const { id, top } of thresholds) {
+        if (window.scrollY > top) current = id;
       }
+      if (current === previous) return;
+      previous = current;
       setActive(current);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    };
+    const measure = () => {
+      const offset = window.scrollY - window.innerHeight * 0.45;
+      thresholds = links.flatMap(({ id }) => {
+        const element = document.getElementById(id);
+        return element ? [{ id, top: element.getBoundingClientRect().top + offset }] : [];
+      });
+      update();
+    };
+    // Cache geometry on layout refresh, never during scrolling.
+    ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: measure });
   }, []);
   return (
     <nav className="floating-nav" aria-label="Main navigation">
