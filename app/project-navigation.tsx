@@ -93,11 +93,6 @@ export function ProjectNavigation({ index, onSelect }: ProjectNavigationProps) {
         dragged = false;
         // Touch keeps the browser's native scrolling and momentum.
         if (event.pointerType === "touch") { stopAutoScroll(); return; }
-        const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("button[data-project-index]") : null;
-        if (button) {
-          event.preventDefault();
-          button.focus({ preventScroll: true });
-        }
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY, scroll: picker.scrollLeft, next: picker.scrollLeft, max: picker.scrollWidth - picker.clientWidth };
       };
       const onMove = (event: PointerEvent) => {
