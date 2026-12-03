@@ -12,6 +12,7 @@ Generated with the built-in image generation tool from logo references. Flat lav
 - Supabase: [Supabase brand assets](https://supabase.com/brand-assets)
 - [WordPress W mark](https://wordpress.org/about/logos/)
 - [Shopify shopping bag mark](https://www.shopify.com/brand-assets#the-shopping-bag)
+- Vue.js logo by Evan You. [Vue.js artwork and license](https://github.com/vuejs/art#readme)
 
 ## Generation prompts
 
@@ -63,3 +64,9 @@ Create one polished flat 2D website toolkit logo asset for Supabase, based stric
 
 > Use case: logo-brand. Create one flat, crisp logomark for a dark plum portfolio toolkit card. Output a square PNG with genuine transparent alpha outside the mark, optically centered, with the graphic occupying about 84% of the canvas on its longest side. Match the restrained solid lavender and cream palette of the existing toolkit. Use clean, vector-like contours and crisp antialiasing. No glow, gradient, shadow, texture, added outline, background, enclosing tile, extra symbols, or accompanying wordmark. Subject: the instantly recognizable Shopify shopping bag mark, with its slightly asymmetric bag silhouette, characteristic loop handles, and italic white S on the front. Preserve the familiar proportions and readable S. Render the main bag face and handles in pale lavender #d8c8f5, and the narrow right panel in muted deeper lavender #a48ae7, using solid fills. Keep the S near-white #f7f2ff. Use a flat treatment with just the two planes already present in the familiar bag mark.
 
+
+### Vue.js
+
+[vue.png](../public/illustrations/toolkit/vue.png)
+
+> undefined

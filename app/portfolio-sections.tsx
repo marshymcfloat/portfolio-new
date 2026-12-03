@@ -113,6 +113,7 @@ export function ExperienceAndToolkit() {
             ["supabase", "Supabase"],
             ["wordpress", "WordPress"],
             ["shopify", "Shopify"],
+            ["vue", "Vue.js"],
           ].map(([slug, name]) => (
             <li className="toolkit-logo-item" key={slug}>
               <div className="toolkit-logo-tile">
