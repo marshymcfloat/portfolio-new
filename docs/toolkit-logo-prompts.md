@@ -10,6 +10,8 @@ Generated with the built-in image generation tool from logo references. Flat lav
 - Swift: [Swift official icon](https://www.swift.org/assets/images/icon-swift.svg)
 - Postgres: [PostgreSQL press assets](https://www.postgresql.org/about/press/)
 - Supabase: [Supabase brand assets](https://supabase.com/brand-assets)
+- [WordPress W mark](https://wordpress.org/about/logos/)
+- [Shopify shopping bag mark](https://www.shopify.com/brand-assets#the-shopping-bag)
 
 ## Generation prompts
 
@@ -48,4 +50,16 @@ Create one polished flat 2D website toolkit logo asset for PostgreSQL, based str
 Output: public/illustrations/toolkit/supabase.png
 
 Create one polished flat 2D website toolkit logo asset for Supabase, based strictly on the attached genuine logo reference. Preserve the exact silhouette, geometry, proportions and negative spaces of the original brand mark; do not redesign or invent a symbol. Render the two lightning segments pale lavender #d8c8f5 and muted lavender #b49aff, respectively. The only change is recoloring to harmonize with a dark plum portfolio using cream and lavender. Crisp vector-like clean edges, no 3D, no extrusion, no perspective, no glow, no shadows, no extra decorations, no text, no invented frame. Center the single logo on a square transparent canvas, occupying 78% of the canvas width or height, with even safe margins. Remove the reference background; output genuinely transparent alpha outside the logo.
+
+### WordPress
+
+[wordpress.png](../public/illustrations/toolkit/wordpress.png)
+
+> Use case: logo-brand. Create one flat, crisp logomark for a dark plum portfolio toolkit card. Output a square PNG with genuine transparent alpha outside the mark, optically centered, with the graphic occupying about 84% of the canvas on its longest side. Match the restrained solid lavender and cream palette of the existing toolkit. Use clean, vector-like contours and crisp antialiasing. No glow, gradient, shadow, texture, added outline, background, enclosing tile, extra symbols, or accompanying wordmark. Subject: the instantly recognizable WordPress W mark, the official-style serif WordPress W with its curved upper-right stroke, inside its circular medallion and a single thin outer circular outline separated by a clear gap. Preserve the distinctive WordPress geometry and proportions. Use flat pale lavender #d8c8f5 for the ring and medallion, with the W and narrow ring gap cut out as transparent negative space, so the dark plum card shows through.
+
+### Shopify
+
+[shopify.png](../public/illustrations/toolkit/shopify.png)
+
+> Use case: logo-brand. Create one flat, crisp logomark for a dark plum portfolio toolkit card. Output a square PNG with genuine transparent alpha outside the mark, optically centered, with the graphic occupying about 84% of the canvas on its longest side. Match the restrained solid lavender and cream palette of the existing toolkit. Use clean, vector-like contours and crisp antialiasing. No glow, gradient, shadow, texture, added outline, background, enclosing tile, extra symbols, or accompanying wordmark. Subject: the instantly recognizable Shopify shopping bag mark, with its slightly asymmetric bag silhouette, characteristic loop handles, and italic white S on the front. Preserve the familiar proportions and readable S. Render the main bag face and handles in pale lavender #d8c8f5, and the narrow right panel in muted deeper lavender #a48ae7, using solid fills. Keep the S near-white #f7f2ff. Use a flat treatment with just the two planes already present in the familiar bag mark.
 

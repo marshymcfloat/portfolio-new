@@ -111,6 +111,8 @@ export function ExperienceAndToolkit() {
             ["swift", "Swift"],
             ["postgres", "Postgres"],
             ["supabase", "Supabase"],
+            ["wordpress", "WordPress"],
+            ["shopify", "Shopify"],
           ].map(([slug, name]) => (
             <li className="toolkit-logo-item" key={slug}>
               <div className="toolkit-logo-tile">

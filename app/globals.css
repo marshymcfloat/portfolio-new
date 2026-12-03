@@ -3710,13 +3710,19 @@ svg {
 }
 .toolkit-logos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.toolkit-logo-item { min-width: 0; }
+.toolkit-logo-item {
+  grid-column: span 2;
+  min-width: 0;
+}
+.toolkit-logo-item:nth-child(3n + 1):nth-last-child(2) {
+  grid-column: 2 / span 2;
+}
 .toolkit-logo-tile {
   position: relative;
   isolation: isolate;
